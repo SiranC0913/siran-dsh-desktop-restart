@@ -1,9 +1,18 @@
 {
-  "name": "@local/dsh-desktop-restart",
-  "version": "1.0.1",
+  "name": "siran-dsh-desktop-restart",
+  "version": "1.1.0",
   "private": true,
   "description": "Adds native Restart commands to the Windows system tray and Application menu of DeepSeek Harness Desktop.",
   "license": "MIT",
+  "author": "Siran",
+  "homepage": "https://github.com/SiranC0913/siran-dsh-desktop-restart#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SiranC0913/siran-dsh-desktop-restart.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SiranC0913/siran-dsh-desktop-restart/issues"
+  },
   "type": "module",
   "main": "index.js",
   "exports": {

@@ -3,6 +3,7 @@ import { test } from 'node:test'
 
 import {
   MARK,
+  LEGACY_MARK,
   anchors,
   buildPatch,
   status,
@@ -21,6 +22,7 @@ test('stock shell becomes a valid, byte-length-preserving patch', () => {
   assert.equal(status(built.text), 'patched')
   assert.equal(validatePatched(built.text), true)
   assert.equal(built.text.includes(MARK), true)
+  assert.equal(built.text.includes(LEGACY_MARK), false)
 
   const itemsStart = built.text.indexOf('const applicationItems = () => [')
   const itemsEnd = built.text.indexOf('\t];', itemsStart)
@@ -52,6 +54,19 @@ test('a patched shell is idempotent', () => {
   assert.equal(second.changed, false)
   assert.equal(second.text, first.text)
   assert.equal(status(first.text), 'patched')
+})
+
+test('a patch written by 1.0.x is recognized as already patched', () => {
+  const current = buildPatch(makeStockShell()).text
+  const legacy = current.replace(MARK, LEGACY_MARK)
+  assert.equal(legacy.includes(MARK), false)
+  assert.equal(status(legacy), 'patched')
+  assert.equal(validatePatched(legacy), true)
+  const again = buildPatch(legacy)
+  assert.equal(again.changed, false)
+  assert.equal(again.text, legacy)
+  // A damaged legacy patch is still refused.
+  assert.equal(status(legacy.replace('app.relaunch();', 'app.relaunchX();')), 'unsupported')
 })
 
 test('an unknown or partially modified shell is refused', () => {

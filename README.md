@@ -1,4 +1,4 @@
-# 桌面端重启入口（dsh-desktop-restart）
+# Siran 的桌面端重启入口（siran-dsh-desktop-restart）
 
 为 DeepSeek Harness 桌面端的两个原生位置加上重启命令：
 
@@ -22,14 +22,16 @@
 - 只在 `lib/main.js` 中插入重启函数、菜单项和托盘回调。
 - **等长改写**：多出的字节从 `//#region` / `//#endregion` 注释行腾出，不足部分补尾随空格，所以归档内其他文件的偏移完全不变。
 - 同步更新 `app.asar` 目录中 `lib/main.js` 的 SHA-256 完整性摘要。
-- 写前把原始 `lib/main.js` 按摘要备份到 `~/.dsh/dsh-desktop-restart/backups/`，写前做语法检查，写后回读校验；校验失败会写回原字节。
+- 写前把原始 `lib/main.js` 按摘要备份到 `~/.dsh/siran-dsh-desktop-restart/backups/`，写前做语法检查，写后回读校验；校验失败会写回原字节。
 - 写入使用锁文件串行化；已经打过补丁时不做任何写入；不认识的壳版本或其它补丁的痕迹会被跳过并写入日志，绝不强行修改。
 
 插件会在每次 Host 启动时执行一次检查。桌面端升级覆盖 `app.asar` 后，下次启动会自动重新打补丁，再重启一次即可看到命令。升级后若壳结构变化，补丁会安全跳过，不会破坏安装。
 
 ## 安装与启用
 
-桌面端 profile 由 Electron 管理，建议在 DSH 的插件管理器中用“从本地目录安装”选择本目录（含 `package.json` 的目录），或由已连接的代理调用插件管理器的本地安装。插件清单声明支持当前运行版本所在的 `^0.3.0-rc.2` 范围。
+项目主页：<https://github.com/SiranC0913/siran-dsh-desktop-restart>
+
+桌面端 profile 由 Electron 管理。可在 DSH 的插件管理器中添加 `github:SiranC0913/siran-dsh-desktop-restart`，或用“从本地目录安装”选择克隆后的本目录（含 `package.json` 的目录）。插件清单声明支持当前运行版本所在的 `^0.3.0-rc.2` 范围。
 
 1. 安装后，插件在 Host 启动时自动给桌面壳打补丁。
 2. **完全退出并重新打开**一次 DeepSeek Harness，托盘和“应用”菜单中才会出现新命令（主进程只在启动时读取 `main.js`）。
@@ -48,7 +50,7 @@ node lib/patcher.mjs restore
 
 ## 文件与状态
 
-状态目录默认为 `~/.dsh/dsh-desktop-restart`，可用环境变量 `DSH_DESKTOP_RESTART_HOME` 覆盖：
+状态目录默认为 `~/.dsh/siran-dsh-desktop-restart`，可用环境变量 `DSH_DESKTOP_RESTART_HOME` 覆盖。从旧名 `dsh-desktop-restart` 升级时，原状态目录（包括已保存的桌面壳备份）会在首次运行时自动迁移：
 
 - `backups/<sha256>.js` 与同名 `.json`：每个原始桌面壳一份不可变备份（保留最近 5 份）。
 - `status.json` 与 `patcher.log`：插件最近一次自动检查的结果与历史。

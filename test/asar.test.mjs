@@ -13,7 +13,7 @@ function digest(bytes) {
 }
 
 test('reads packed main.js and verifies its integrity metadata', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'dsh-desktop-restart-asar-'))
+  const dir = mkdtempSync(join(tmpdir(), 'siran-dsh-desktop-restart-asar-'))
   try {
     const path = join(dir, 'app.asar')
     const text = makeStockShell()
@@ -37,7 +37,7 @@ test('reads packed main.js and verifies its integrity metadata', () => {
 })
 
 test('size-preserving write refreshes the hash and block digests only', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'dsh-desktop-restart-asar-'))
+  const dir = mkdtempSync(join(tmpdir(), 'siran-dsh-desktop-restart-asar-'))
   try {
     const path = join(dir, 'app.asar')
     const text = makeStockShell()
@@ -69,7 +69,7 @@ test('size-preserving write refreshes the hash and block digests only', () => {
 })
 
 test('archives without integrity metadata still support same-length writes', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'dsh-desktop-restart-asar-'))
+  const dir = mkdtempSync(join(tmpdir(), 'siran-dsh-desktop-restart-asar-'))
   try {
     const path = join(dir, 'app.asar')
     const text = makeStockShell()
@@ -88,7 +88,7 @@ test('archives without integrity metadata still support same-length writes', () 
 })
 
 test('refuses wrong-length writes and detects a stale digest', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'dsh-desktop-restart-asar-'))
+  const dir = mkdtempSync(join(tmpdir(), 'siran-dsh-desktop-restart-asar-'))
   try {
     const path = join(dir, 'app.asar')
     const text = makeStockShell()

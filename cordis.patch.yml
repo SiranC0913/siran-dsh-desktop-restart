@@ -1,5 +1,5 @@
 # Mount the desktop restart plugin. It only acts in the packaged Windows
 # desktop app; other platforms and profiles are left untouched.
 - insert:
-    - id: dsh-desktop-restart
-      name: '@local/dsh-desktop-restart'
+    - id: siran-dsh-desktop-restart
+      name: 'siran-dsh-desktop-restart'

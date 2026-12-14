@@ -1,12 +1,21 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, beforeEach, test } from 'node:test'
 
-import { acquireLock, apply, restore, status } from '../lib/patcher.mjs'
+import {
+  LEGACY_STATE_DIR_NAME,
+  STATE_DIR_NAME,
+  acquireLock,
+  apply,
+  resolveDefaultStateDirectory,
+  restore,
+  status,
+} from '../lib/patcher.mjs'
+import { LEGACY_MARK, MARK, buildPatch } from '../lib/patch.js'
 import { makeStockShell, writeAsarFixture } from './fixture.mjs'
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)))
@@ -16,7 +25,7 @@ let state
 let previousState
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'dsh-desktop-restart-patcher-'))
+  dir = mkdtempSync(join(tmpdir(), 'siran-dsh-desktop-restart-patcher-'))
   asar = join(dir, 'app.asar')
   state = join(dir, 'state')
   previousState = process.env.DSH_DESKTOP_RESTART_HOME
@@ -107,6 +116,45 @@ test('patched archives written by another tool are left alone', () => {
   assert.equal(result.ok, false)
   assert.equal(result.status, 'unsupported')
   assert.deepEqual(readFileSync(asar), before)
+})
+
+test('a patch written by 1.0.x is recognized as already patched and untouched', () => {
+  const legacy = buildPatch(makeStockShell()).text.replace(MARK, LEGACY_MARK)
+  writeAsarFixture(asar, legacy)
+  const before = readFileSync(asar)
+  const result = apply({ asar })
+  assert.equal(result.ok, true, result.message)
+  assert.equal(result.status, 'already')
+  assert.equal(result.integrity, 'ok')
+  assert.equal(result.restorable, false)
+  assert.deepEqual(readFileSync(asar), before)
+})
+
+test('the 1.0.x state directory is migrated once with its backup intact', () => {
+  const home = mkdtempSync(join(tmpdir(), 'siran-dsh-desktop-restart-home-'))
+  try {
+    const oldDir = join(home, '.dsh', LEGACY_STATE_DIR_NAME)
+    const newDir = join(home, '.dsh', STATE_DIR_NAME)
+    mkdirSync(join(oldDir, 'backups'), { recursive: true })
+    writeFileSync(join(oldDir, 'backups', 'original.js'), 'original-bytes')
+    writeFileSync(join(oldDir, 'status.json'), '{"ok":true}\n')
+
+    const resolved = resolveDefaultStateDirectory(home)
+    assert.equal(resolved, newDir)
+    assert.equal(existsSync(oldDir), false)
+    assert.equal(readFileSync(join(newDir, 'backups', 'original.js'), 'utf8'), 'original-bytes')
+    assert.equal(readFileSync(join(newDir, 'status.json'), 'utf8'), '{"ok":true}\n')
+    // A second call is a no-op and keeps using the current directory.
+    assert.equal(resolveDefaultStateDirectory(home), newDir)
+
+    // If both directories already exist, the current one wins and is not overwritten.
+    mkdirSync(oldDir, { recursive: true })
+    writeFileSync(join(oldDir, 'status.json'), 'legacy')
+    assert.equal(resolveDefaultStateDirectory(home), newDir)
+    assert.equal(readFileSync(join(newDir, 'status.json'), 'utf8'), '{"ok":true}\n')
+  } finally {
+    rmSync(home, { recursive: true, force: true })
+  }
 })
 
 test('a live lock prevents concurrent writes until released', () => {

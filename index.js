@@ -1,5 +1,5 @@
 /**
- * @local/dsh-desktop-restart
+ * siran-dsh-desktop-restart
  *
  * Adds native Restart commands to the Windows desktop app's system tray and
  * its top-left "Application" menu. Electron builds both menus in its main
@@ -14,31 +14,30 @@
  * a desktop update replaces app.asar, the next Host start patches it again, so
  * the commands reappear after one additional restart.
  *
- * @module @local/dsh-desktop-restart
+ * @module siran-dsh-desktop-restart
  */
 
 import { spawn } from 'node:child_process'
 import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs'
-import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { stateDirectory } from './lib/patcher.mjs'
+
 /** Cordis plugin name. */
-export const name = 'dsh-desktop-restart'
+export const name = 'siran-dsh-desktop-restart'
 
 const PACKAGE_ROOT = dirname(fileURLToPath(import.meta.url))
 const PATCHER = join(PACKAGE_ROOT, 'lib', 'patcher.mjs')
 
 /** Directory for the run status and history; overridable for testing. */
-const STATE_DIR =
-  process.env.DSH_DESKTOP_RESTART_HOME ??
-  join(homedir(), '.dsh', 'dsh-desktop-restart')
+const STATE_DIR = stateDirectory()
 
 /** Wait for Host startup to settle before rewriting the desktop archive. */
 const DEFAULT_DELAY_MS = 1500
 
 function log(ctx, level, message) {
-  const line = `dsh-desktop-restart: ${message}`
+  const line = `siran-dsh-desktop-restart: ${message}`
   try {
     if (typeof ctx?.logger?.[level] === 'function') {
       ctx.logger[level](line)
@@ -183,5 +182,5 @@ export function apply(ctx) {
       disposed = true
       clearTimeout(timer)
     }
-  }, 'dsh-desktop-restart: keep the desktop Restart commands patched')
+  }, 'siran-dsh-desktop-restart: keep the desktop Restart commands patched')
 }
