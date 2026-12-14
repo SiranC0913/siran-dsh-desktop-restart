@@ -1,4 +1,4 @@
-# Siran 的桌面端重启入口（siran-dsh-desktop-restart）
+# 桌面端重启入口（siran-dsh-desktop-restart）
 
 为 DeepSeek Harness 桌面端的两个原生位置加上重启命令：
 
@@ -77,5 +77,3 @@ npm test
 ## 图标
 
 插件图标使用 Lucide 图标库的 **RefreshCw**（`lucide-static` `1.91.0`）：保留官方路径，按插件规范适配到 36 px 画布并使用蓝色描边。Lucide 采用 ISC 许可，版权与许可声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
-
-![插件管理器中的 RefreshCw 图标](docs/screenshots/plugin-icon.png)
