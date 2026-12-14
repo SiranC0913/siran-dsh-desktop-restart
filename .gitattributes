@@ -1,0 +1,7 @@
+# Keep text sources LF on every platform; binary assets stay untouched.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary

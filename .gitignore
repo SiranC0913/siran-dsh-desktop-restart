@@ -1,0 +1,25 @@
+# Dependencies and package-manager output
+node_modules/
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# Packed plugin artifacts
+*.tgz
+*.tar.gz
+
+# Test and tool output
+coverage/
+.nyc_output/
+*.log
+*.tmp
+
+# Local editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local plugin state / scratch files
+.dsh/
+.scratch/

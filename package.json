@@ -1,0 +1,42 @@
+{
+  "name": "@local/dsh-desktop-restart",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Adds native Restart commands to the Windows system tray and Application menu of DeepSeek Harness Desktop.",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib/patch.js",
+    "lib/asar.js",
+    "lib/patcher.mjs",
+    "cordis.patch.yml",
+    "locale/en.json",
+    "locale/zh.json",
+    "icon.svg",
+    "docs/screenshots",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/patch.test.mjs test/asar.test.mjs test/patcher.test.mjs",
+    "status": "node lib/patcher.mjs status",
+    "apply": "node lib/patcher.mjs apply",
+    "restore": "node lib/patcher.mjs restore"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Desktop restart commands",
+    "description": "Adds Restart commands to the Windows desktop app's system tray and Application menu. Restarting quits DeepSeek Harness cleanly and relaunches it, asking first when running or scheduled tasks would be interrupted. The desktop shell is extended by a reversible, length-preserving patch; after the first application, a removal, or a desktop update that replaces the shell, restart the desktop app once more to see the change."
+  }
+}
