@@ -71,3 +71,9 @@ npm test
 ```
 
 自动化测试覆盖补丁、ASAR 完整性、幂等、未知结构拒绝、真实文件语法检查和恢复。
+
+## 图标
+
+插件图标使用 Lucide 图标库的 **RefreshCw**（`lucide-static` `1.91.0`）：保留官方路径，按插件规范适配到 36 px 画布并使用蓝色描边。Lucide 采用 ISC 许可，版权与许可声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+![插件管理器中的 RefreshCw 图标](docs/screenshots/plugin-icon.png)

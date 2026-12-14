@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-desktop-restart",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Adds native Restart commands to the Windows system tray and Application menu of DeepSeek Harness Desktop.",
   "license": "MIT",
@@ -23,6 +23,7 @@
     "icon.svg",
     "docs/screenshots",
     "README.md",
+    "THIRD_PARTY_NOTICES.md",
     "LICENSE"
   ],
   "scripts": {
